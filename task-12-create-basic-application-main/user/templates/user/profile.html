@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My profile</title>
+</head>
+<body>
+    <h2>My profile</h2><br><br>
+
+    {% if user.is_authenticated  %}
+        <p>Hello, {{ user.username }}</p>
+        <p>Email: {{ user.email }}</p>
+        <br>
+        <p><img width="150" height="150" src="{{ user.avatar.url }}" alt="my_photo"></p>
+
+        <br><br><br>
+
+        <a href="{% url 'logout' %}">Logout!</a>
+        
+        <br>
+        <h3>
+            Edit profile -> <a href="{% url 'edit_profile'  %}">Click</a>
+        </h3>
+        <br>
+
+        <br>
+        <h3>
+            Change password -> <a href="{% url 'change_password' %}">Click</a>
+        </h3>
+        <br>
+
+        <br>
+        <h3>
+            Add post -> <a href="{% url 'post_create' %}">Click</a>
+        </h3>
+        <br>
+
+        <br>
+        <br>
+        <br>
+
+        <h3>My Posts</h3>
+
+        <br><br><br>
+
+        {% for post in user_posts %}
+            <p><img width="150" height="150" src="{{ post.image.url }}" alt="my_post"></p><br>
+            <p>Post caption {{ post.caption }}</p><br>
+            <p>Post data created {{ post.data_created }}</p><br>
+            <br><br><br>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
