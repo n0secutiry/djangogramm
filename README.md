@@ -23,4 +23,4 @@ A web service for posting, sharing, and viewing pictures. Users can manage profi
 
 ```bash
 docker compose up --build -d    
-```# djangogramm
+```
